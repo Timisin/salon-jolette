@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salón Jolette</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6E4569">
+<meta name="background-color" content="#FBF5F2">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jolette">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF5F2;
+    --surface: #FFFFFF;
+    --surface-alt: #F6ECE9;
+    --lilac: #C9A3C4;
+    --lilac-soft: #E9D7E6;
+    --lilac-bg: #F5EBF3;
+    --lilac-dark: #6E4569;
+    --sage: #9FC0AC;
+    --sage-soft: #D9E9DE;
+    --sage-bg: #EAF3ED;
+    --sage-dark: #33543F;
+    --sand: #E4BE93;
+    --sand-soft: #F1DEC3;
+    --sand-bg: #FBF0E1;
+    --sand-dark: #764F20;
+    --text-primary: #463640;
+    --text-secondary: #8B7681;
+    --text-muted: #BBA9B1;
+    --border: #EFE1DC;
+    --danger: #C97570;
+    --danger-bg: #FBEAE8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  a { color: inherit; }
+  button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+  input, select, textarea { font-family: inherit; font-size: 14px; }
+  ::placeholder { color: var(--text-muted); }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px 14px;
+  }
+  .app-header-inner, .app-main { max-width: 1080px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .brand h1 { font-size: 22px; font-weight: 500; margin: 0; line-height: 1.1; }
+  .brand p { font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; }
+
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-pill {
+    display: flex; align-items: center; gap: 6px;
+    border-radius: 999px; padding: 8px 16px; font-size: 14px;
+    background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .nav-pill.active { background: var(--lilac-dark); color: #FFF5FB; border-color: var(--lilac-dark); }
+
+  .app-main { padding: 24px 16px 48px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: transform .1s;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--lilac-dark); color: #FFF5FB; border: 1px solid var(--lilac-dark); }
+  .btn-soft { background: var(--lilac-bg); color: var(--lilac-dark); border: 1px solid var(--lilac-soft); }
+  .btn-sage { background: var(--sage-dark); color: #F3FBF6; border: 1px solid var(--sage-dark); }
+  .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #F2D2CF; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-full { width: 100%; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 4px; color: var(--text-secondary); }
+
+  .pill-toggle {
+    border-radius: 999px; padding: 8px 14px; font-size: 14px; background: var(--sage-bg); color: var(--sage-dark);
+  }
+  .pill-toggle.active { background: var(--sage-dark); color: #F3FBF6; }
+  .pill-toggle-lilac { background: var(--lilac-bg); color: var(--lilac-dark); }
+  .pill-toggle-lilac.active { background: var(--lilac-dark); color: #FFF5FB; }
+
+  .field { display: block; margin-bottom: 16px; }
+  .field-label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .input, .select, .textarea {
+    width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: #FFFDFC; color: var(--text-primary); font-size: 14px; outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--lilac); }
+  .textarea { resize: vertical; min-height: 70px; }
+  .select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B7681' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+    padding-right: 36px;
+  }
+  .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+  .empty-state {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 64px 24px; border-radius: 24px; background: var(--surface-alt);
+  }
+  .empty-state .circle {
+    width: 56px; height: 56px; border-radius: 999px; background: var(--surface);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--lilac-dark);
+  }
+  .empty-state .title { font-family: 'Fraunces', serif; font-size: 17px; }
+  .empty-state .subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(70,54,64,0.35);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-box {
+    width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+  .modal-header h3 { font-size: 19px; font-weight: 500; margin: 0; }
+  .modal-body { padding: 20px 24px; overflow-y: auto; }
+
+  .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+  .badge-sand { background: var(--sand-bg); color: var(--sand-dark); }
+  .badge-sage { background: var(--sage-bg); color: var(--sage-dark); }
+  .badge-lilac { background: var(--lilac-bg); color: var(--lilac-dark); }
+
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .stat-card .label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; }
+  .stat-card .value { font-family: 'Fraunces', serif; font-size: 24px; }
+
+  .bar-track { height: 8px; border-radius: 999px; background: var(--sage-bg); }
+  .bar-fill { height: 8px; border-radius: 999px; background: var(--sage-dark); }
+  .bar-track-lilac { height: 8px; border-radius: 999px; background: var(--lilac-bg); }
+  .bar-fill-lilac { height: 8px; border-radius: 999px; background: var(--lilac-dark); }
+
+  .receipt-box { font-family: 'Manrope', sans-serif; }
+  .receipt-line { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; }
+
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .calendar-cell {
+    aspect-ratio: 1 / 1; border-radius: 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; position: relative; background: var(--surface-alt); font-size: 14px;
+  }
+  .calendar-dot { position: absolute; bottom: 6px; width: 6px; height: 6px; border-radius: 999px; background: var(--sage-dark); }
+
+  .reminder-banner { background: var(--sand-bg); border: 1px solid var(--sand-soft); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+
+  .discount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+
+  @media (min-width: 640px) {
+    .grid-cards { grid-template-columns: repeat(2, 1fr); }
+    .app-header, .app-main { padding-left: 32px; padding-right: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .grid-cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .ventas-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    .reports-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    .receipt-print, .receipt-print * { visibility: visible; }
+    .receipt-print { position: fixed; top: 0; left: 0; width: 100%; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ ICONS ============ */
+var ICONS = {"users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />", "shopping_bag": "<path d=\"M16 10a4 4 0 0 1-8 0\" /><path d=\"M3.103 6.034h17.794\" /><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "calendar_days": "<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" /><path d=\"M8 14h.01\" /><path d=\"M12 14h.01\" /><path d=\"M16 14h.01\" /><path d=\"M8 18h.01\" /><path d=\"M12 18h.01\" /><path d=\"M16 18h.01\" />", "bar_chart_3": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />", "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />", "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />", "trash_2": "<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />", "receipt": "<path d=\"M12 17V7\" /><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "trending_up": "<path d=\"M16 7h6v6\" /><path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "sticky_note": "<path d=\"M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z\" /><path d=\"M15 3v5a1 1 0 0 0 1 1h5\" />", "credit_card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "qr_code": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /><path d=\"M21 21v.01\" /><path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /><path d=\"M3 12h.01\" /><path d=\"M12 3h.01\" /><path d=\"M12 16v.01\" /><path d=\"M16 12h1\" /><path d=\"M21 12v.01\" /><path d=\"M12 21v-1\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><path d=\"M6 12h.01M18 12h.01\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "chevron_right": "<path d=\"m9 18 6-6-6-6\" />", "chevron_left": "<path d=\"m15 18-6-6 6-6\" />", "chevron_down": "<path d=\"m6 9 6 6 6-6\" />", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M4.929 4.929 19.07 19.071\" />", "clipboard_list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />", "bell_ring": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /><path d=\"M22 8c0-2.3-.8-4.3-2-6\" /><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /><path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />", "percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "download": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />", "upload": "<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />"};
+
+function icon(name, size, extraClass) {
+  size = size || 16;
+  var inner = ICONS[name] || "";
+  return '<svg class="' + (extraClass||'') + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">' + inner + '</svg>';
+}
+
+/* ============ CONSTANTS ============ */
+var CATEGORIES = ["Masajes", "Faciales", "Aromaterapia", "Corporales", "Manicura y pedicura", "Otros"];
+var PAYMENT_METHODS = [
+  { id: "Efectivo", label: "Efectivo", i: "banknote" },
+  { id: "Tarjeta", label: "Tarjeta", i: "credit_card" },
+  { id: "QR", label: "Transferencia / QR", i: "qr_code" },
+  { id: "PayPal", label: "PayPal", i: "wallet" },
+];
+var DEFAULT_TREATMENTS = [
+  { id: "t1", name: "Masaje relajante", category: "Masajes", description: "Masaje corporal completo con aceites esenciales para liberar tensión.", duration: 60, price: 650 },
+  { id: "t2", name: "Masaje piedras calientes", category: "Masajes", description: "Terapia con piedras volcánicas para relajación profunda.", duration: 75, price: 850 },
+  { id: "t3", name: "Facial hidratante", category: "Faciales", description: "Limpieza profunda e hidratación para todo tipo de piel.", duration: 45, price: 550 },
+  { id: "t4", name: "Facial anti-edad", category: "Faciales", description: "Tratamiento con colágeno para piel firme y luminosa.", duration: 60, price: 780 },
+  { id: "t5", name: "Aromaterapia", category: "Aromaterapia", description: "Sesión con aceites esenciales para equilibrar cuerpo y mente.", duration: 50, price: 600 },
+  { id: "t6", name: "Exfoliación corporal", category: "Corporales", description: "Exfoliación con sales minerales para piel renovada.", duration: 40, price: 500 },
+  { id: "t7", name: "Manicure spa", category: "Manicura y pedicura", description: "Manicure completo con hidratación y esmaltado.", duration: 40, price: 320 },
+  { id: "t8", name: "Pedicure spa", category: "Manicura y pedicura", description: "Pedicure relajante con exfoliación y masaje.", duration: 50, price: 380 },
+];
+
+/* ============ UTILS ============ */
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function money(n) {
+  var v = Number(n) || 0;
+  return "$" + v.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtDate(ts) {
+  return new Date(ts).toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" });
+}
+function fmtDateTime(ts) {
+  return new Date(ts).toLocaleString("es-MX", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function startOfDay(d) { var x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); }
+function startOfWeek(d) { var x = new Date(d); var day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); return startOfDay(x); }
+function startOfMonth(d) { var x = new Date(d); x.setDate(1); return startOfDay(x); }
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function tomorrowStr() { return new Date(Date.now()+86400000).toISOString().slice(0,10); }
+function dayBadge(dateStr) {
+  if (dateStr === todayStr()) return "Hoy";
+  if (dateStr === tomorrowStr()) return "Mañana";
+  return null;
+}
+function toDateStr(y,m,d) { return y + "-" + String(m+1).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+function computeDiscount(subtotal, type, value) {
+  var v = Number(value) || 0;
+  if (type === "percent") return Math.min(subtotal, subtotal * v / 100);
+  if (type === "fixed") return Math.min(subtotal, v);
+  return 0;
+}
+
+/* ============ LOCAL DATABASE (localStorage) ============ */
+var DB_KEYS = { clients: "spa_clients", treatments: "spa_treatments", sales: "spa_sales", appointments: "spa_appointments" };
+function dbLoad(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw);
+  } catch (e) { return fallback; }
+}
+function dbSave(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.error("No se pudo guardar en la base de datos local:", e); }
+}
+
+var DB = {
+  clients: dbLoad(DB_KEYS.clients, []),
+  treatments: dbLoad(DB_KEYS.treatments, null),
+  sales: dbLoad(DB_KEYS.sales, []),
+  appointments: dbLoad(DB_KEYS.appointments, []),
+};
+if (!DB.treatments) {
+  DB.treatments = DEFAULT_TREATMENTS.slice();
+  dbSave(DB_KEYS.treatments, DB.treatments);
+}
+
+/* ============ UI STATE ============ */
+var UI = {
+  tab: "clientes",
+  clientQuery: "",
+  clientModal: null,
+  clientHistoryId: null,
+  clientDeleteId: null,
+  treatmentCategory: "Todos",
+  treatmentModal: null,
+  treatmentDeleteId: null,
+  ventasView: "nueva",
+  cart: [],
+  saleClientId: "",
+  discountType: "none",
+  discountValue: "",
+  payment: "Efectivo",
+  receiptSaleId: null,
+  receiptIsNew: false,
+  historyFilter: "todo",
+  viewSaleId: null,
+  confirmDeleteSaleId: null,
+  editSale: null,
+  agendaModal: null,
+  backupModal: null,
+  agendaFilter: "proximas",
+  agendaView: "lista",
+  calendarYear: new Date().getFullYear(),
+  calendarMonthIdx: new Date().getMonth(),
+  selectedDay: null,
+  reportRange: "mes",
+};
+
+function findClient(id) { return DB.clients.find(function(c){ return c.id === id; }); }
+function findTreatment(id) { return DB.treatments.find(function(t){ return t.id === id; }); }
+function findSale(id) { return DB.sales.find(function(s){ return s.id === id; }); }
+
+/* ============ SMALL TEMPLATE HELPERS ============ */
+function field(label, innerHtml) {
+  return '<label class="field"><span class="field-label">' + esc(label) + '</span>' + innerHtml + '</label>';
+}
+function btn(opts) {
+  // opts: {variant, label, icon, action, data, full, disabled, type}
+  var variant = opts.variant || "primary";
+  var cls = "btn btn-" + variant + (opts.full ? " btn-full" : "");
+  var dataAttrs = 'data-action="' + opts.action + '"';
+  if (opts.data) {
+    Object.keys(opts.data).forEach(function(k){ dataAttrs += ' data-' + k + '="' + esc(opts.data[k]) + '"'; });
+  }
+  var iconHtml = opts.icon ? icon(opts.icon, 15) : "";
+  return '<button type="' + (opts.type||'button') + '" class="' + cls + '" ' + dataAttrs + (opts.disabled ? " disabled" : "") + '>' + iconHtml + '<span>' + esc(opts.label) + '</span></button>';
+}
+function emptyState(iconName, title, subtitle) {
+  return '<div class="empty-state"><div class="circle">' + icon(iconName, 24) + '</div>' +
+    '<p class="title serif">' + esc(title) + '</p><p class="subtitle">' + esc(subtitle) + '</p></div>';
+}
+function modalTemplate(id, title, bodyHtml, width) {
+  return '<div class="modal-overlay" data-action="overlay-close" data-modal="' + id + '">' +
+    '<div class="modal-box" style="max-width:' + (width||480) + 'px">' +
+    '<div class="modal-header"><h3 class="serif">' + esc(title) + '</h3>' +
+    '<button class="icon-btn" data-action="close-modal" aria-label="Cerrar">' + icon("x", 20) + '</button></div>' +
+    '<div class="modal-body">' + bodyHtml + '</div></div></div>';
+}
+function clientOptions(selectedId) {
+  var html = '<option value=""' + (selectedId ? '' : ' selected') + '>Cliente ocasional</option>';
+  DB.clients.forEach(function(c) {
+    html += '<option value="' + esc(c.id) + '"' + (c.id === selectedId ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+  });
+  return html;
+}
+function treatmentOptions(selectedId) {
+  var html = "";
+  DB.treatments.forEach(function(t) {
+    html += '<option value="' + esc(t.id) + '"' + (t.id === selectedId ? ' selected' : '') + '>' + esc(t.name) + '</option>';
+  });
+  return html;
+}
+function paymentPills(selected, action) {
+  var html = '<div class="field-grid-2" style="grid-template-columns:repeat(2,1fr)">';
+  PAYMENT_METHODS.forEach(function(p) {
+    html += '<button type="button" class="pill-toggle' + (selected === p.id ? ' active' : '') + '" style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px" data-action="' + action + '" data-id="' + p.id + '">' + icon(p.i, 13) + esc(p.label) + '</button>';
+  });
+  return html + '</div>';
+}
+function discountPicker(type, value, typeAction, prefix) {
+  prefix = prefix || "";
+  var html = '<div style="margin-bottom:16px">';
+  html += '<p style="font-size:14px;margin-bottom:8px;font-weight:500">Descuento o promoción</p>';
+  html += '<div class="discount-grid">';
+  html += '<button type="button" class="pill-toggle-sand pill-toggle' + (type==="none"?" active":"") + '" data-action="' + typeAction + '" data-type="none" style="background:' + (type==="none"?"var(--sand-dark)":"var(--sand-bg)") + ';color:' + (type==="none"?"#FCF4EA":"var(--sand-dark)") + '">Ninguno</button>';
+  html += '<button type="button" class="pill-toggle" data-action="' + typeAction + '" data-type="percent" style="display:flex;align-items:center;justify-content:center;gap:4px;background:' + (type==="percent"?"var(--sand-dark)":"var(--sand-bg)") + ';color:' + (type==="percent"?"#FCF4EA":"var(--sand-dark)") + '">' + icon("percent",12) + ' %</button>';
+  html += '<button type="button" class="pill-toggle" data-action="' + typeAction + '" data-type="fixed" style="display:flex;align-items:center;justify-content:center;gap:4px;background:' + (type==="fixed"?"var(--sand-dark)":"var(--sand-bg)") + ';color:' + (type==="fixed"?"#FCF4EA":"var(--sand-dark)") + '">' + icon("tag",12) + ' Monto</button>';
+  html += '</div>';
+  if (type !== "none") {
+    html += '<input class="input" id="' + prefix + 'discount-value-input" type="number" min="0" step="' + (type==="percent"?"1":"0.01") + '" value="' + esc(value) + '" placeholder="' + (type==="percent"?"Ej. 10 (%)":"Ej. 50 (MXN)") + '" data-live="discount" data-prefix="' + prefix + '" />';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ============ HEADER / NAV ============ */
+var TABS = [
+  { id: "clientes", label: "Clientes", i: "users" },
+  { id: "tratamientos", label: "Tratamientos", i: "sparkles" },
+  { id: "ventas", label: "Ventas", i: "shopping_bag" },
+  { id: "agenda", label: "Agenda", i: "calendar_days" },
+  { id: "reportes", label: "Reportes", i: "bar_chart_3" },
+];
+function renderRipple(size) {
+  size = size || 38;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 40 40" fill="none">' +
+    '<circle cx="20" cy="20" r="18" fill="var(--sand-bg)" />' +
+    '<circle cx="20" cy="20" r="13" fill="var(--sage-bg)" />' +
+    '<circle cx="20" cy="20" r="8" fill="var(--lilac-soft)" />' +
+    '<circle cx="20" cy="20" r="3" fill="var(--lilac-dark)" /></svg>';
+}
+function renderHeader() {
+  var navHtml = TABS.map(function(t) {
+    return '<button class="nav-pill' + (UI.tab === t.id ? ' active' : '') + '" data-action="set-tab" data-tab="' + t.id + '">' + icon(t.i, 15) + '<span>' + t.label + '</span></button>';
+  }).join("");
+  var installBtn = installPromptEvent
+    ? '<button class="btn btn-primary" style="padding:8px 14px;margin-right:8px" data-action="install-app">' + icon("download", 14) + '<span>Instalar app</span></button>'
+    : "";
+  return '<header class="app-header"><div class="app-header-inner">' +
+    '<div class="brand" style="justify-content:space-between">' +
+    '<div style="display:flex;align-items:center;gap:12px">' + renderRipple(38) +
+    '<div><h1 class="serif">Salón Jolette</h1><p>Gestión de clientes, tratamientos y ventas</p></div></div>' +
+    '<div style="display:flex;align-items:center">' + installBtn +
+    '<button class="icon-btn" style="border:1px solid var(--border);border-radius:999px;padding:8px" data-action="open-backup-modal" aria-label="Respaldo de datos" title="Respaldo de datos">' + icon("database", 17) + '</button>' +
+    '</div>' +
+    '</div>' +
+    '<nav class="nav-tabs">' + navHtml + '</nav>' +
+    '</div></header>';
+}
+
+/* ============ CLIENTES ============ */
+function clientStats(id) {
+  var history = DB.sales.filter(function(s){ return s.clientId === id; }).sort(function(a,b){ return b.date - a.date; });
+  var totalSpent = history.reduce(function(s, sale){ return s + sale.total; }, 0);
+  return { history: history, visits: history.length, totalSpent: totalSpent };
+}
+function renderClientes() {
+  var q = UI.clientQuery.trim().toLowerCase();
+  var list = DB.clients.filter(function(c) {
+    if (!q) return true;
+    return c.name.toLowerCase().indexOf(q) !== -1 || (c.phone||"").indexOf(q) !== -1;
+  });
+
+  var html = '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px">';
+  html += '<div style="position:relative;flex:1;max-width:360px">' + 
+    '<span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)">' + icon("search",16) + '</span>' +
+    '<input class="input" style="padding-left:36px" placeholder="Buscar por nombre o teléfono" value="' + esc(UI.clientQuery) + '" data-live="client-search" /></div>';
+  html += btn({ variant: "primary", label: "Nuevo cliente", icon: "plus", action: "open-client-new" });
+  html += '</div>';
+
+  if (list.length === 0) {
+    html += emptyState("users", "Sin clientes todavía", "Registra tu primer cliente para comenzar.");
+  } else {
+    html += '<div class="grid-cards grid-cards-3">';
+    list.forEach(function(c) {
+      var stats = clientStats(c.id);
+      html += '<div class="card">';
+      html += '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">';
+      html += '<div style="display:flex;align-items:center;gap:10px">';
+      html += '<div style="width:36px;height:36px;border-radius:999px;background:var(--lilac-bg);color:var(--lilac-dark);display:flex;align-items:center;justify-content:center" class="serif">' + esc(c.name.trim().charAt(0).toUpperCase()) + '</div>';
+      html += '<p class="serif" style="font-size:16.5px">' + esc(c.name) + '</p></div>';
+      html += '<div style="display:flex;gap:6px">' +
+        '<button class="icon-btn" data-action="open-client-edit" data-id="' + c.id + '" aria-label="Editar">' + icon("pencil",15) + '</button>' +
+        '<button class="icon-btn" style="color:var(--danger)" data-action="request-delete-client" data-id="' + c.id + '" aria-label="Eliminar">' + icon("trash_2",15) + '</button></div>';
+      html += '</div>';
+      if (c.phone) html += '<p style="font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin:8px 0 0">' + icon("phone",13) + esc(c.phone) + '</p>';
+      if (c.email) html += '<p style="font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin:4px 0 0">' + icon("mail",13) + esc(c.email) + '</p>';
+      if (c.notes) html += '<div style="margin-top:12px;border-radius:12px;padding:8px 12px;font-size:14px;display:flex;gap:8px;background:var(--sand-bg);color:var(--sand-dark)">' + icon("sticky_note",14) + '<span>' + esc(c.notes) + '</span></div>';
+      html += '<button style="width:100%;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--lilac-dark)" data-action="open-client-history" data-id="' + c.id + '">' +
+        '<span style="display:flex;align-items:center;gap:6px">' + icon("clipboard_list",14) + (stats.visits > 0 ? (stats.visits + (stats.visits===1?" visita":" visitas") + " · " + money(stats.totalSpent)) : "Sin visitas aún") + '</span>' + icon("chevron_right",15) + '</button>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+function renderClientModal() {
+  if (!UI.clientModal) return "";
+  var m = UI.clientModal;
+  var isNew = m.mode === "new";
+  var body = "";
+  body += field("Nombre completo", '<input class="input" id="client-name-input" autofocus value="' + esc(m.name) + '" placeholder="Ej. Yessica" />');
+  body += field("Teléfono", '<input class="input" id="client-phone-input" value="' + esc(m.phone) + '" placeholder="Ej. 55 1234 5678" />');
+  body += field("Correo", '<input class="input" id="client-email-input" type="email" value="' + esc(m.email) + '" placeholder="yessica@correo.com" />');
+  body += field("Notas (alergias, preferencias)", '<textarea class="textarea" id="client-notes-input" placeholder="Ej. alérgica a la lavanda, prefiere presión suave">' + esc(m.notes) + '</textarea>');
+  body += '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "primary", label: "Guardar", action: "save-client" }) + '</div>';
+  return modalTemplate("client", isNew ? "Nuevo cliente" : "Editar cliente", body);
+}
+
+function renderClientDeleteModal() {
+  if (!UI.clientDeleteId) return "";
+  var c = findClient(UI.clientDeleteId);
+  if (!c) return "";
+  var body = '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px">¿Eliminar a <strong style="color:var(--text-primary)">' + esc(c.name) + '</strong>? Esta acción no se puede deshacer.</p>' +
+    '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "danger", label: "Eliminar", action: "confirm-delete-client", data: { id: c.id } }) + '</div>';
+  return modalTemplate("client-delete", "Eliminar cliente", body, 400);
+}
+
+function renderClientHistoryModal() {
+  if (!UI.clientHistoryId) return "";
+  var c = findClient(UI.clientHistoryId);
+  if (!c) return "";
+  var stats = clientStats(c.id);
+  var body = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">' +
+    '<div style="border-radius:12px;padding:12px;background:var(--lilac-bg)"><p style="font-size:12px;color:var(--lilac-dark)">Visitas</p><p class="serif" style="font-size:20px;color:var(--lilac-dark)">' + stats.visits + '</p></div>' +
+    '<div style="border-radius:12px;padding:12px;background:var(--sage-bg)"><p style="font-size:12px;color:var(--sage-dark)">Total gastado</p><p class="serif" style="font-size:20px;color:var(--sage-dark)">' + money(stats.totalSpent) + '</p></div>' +
+    '</div>';
+  if (stats.history.length === 0) {
+    body += '<p style="font-size:14px;color:var(--text-muted)">Este cliente aún no tiene tratamientos registrados.</p>';
+  } else {
+    body += '<div style="display:flex;flex-direction:column;gap:10px">';
+    stats.history.forEach(function(s) {
+      body += '<div style="border-radius:12px;padding:12px;background:var(--surface-alt)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<span style="font-size:12px;color:var(--text-muted)">' + fmtDateTime(s.date) + '</span>' +
+        '<span class="serif" style="font-size:15px;color:var(--lilac-dark)">' + money(s.total) + '</span></div>' +
+        '<p style="font-size:14px;margin:4px 0 0">' + esc(s.items.map(function(it){ return it.name; }).join(", ")) + '</p></div>';
+    });
+    body += '</div>';
+  }
+  return modalTemplate("client-history", "Historial de " + c.name, body, 460);
+}
+
+/* ============ TRATAMIENTOS ============ */
+function renderTratamientos() {
+  var cat = UI.treatmentCategory;
+  var list = cat === "Todos" ? DB.treatments : DB.treatments.filter(function(t){ return t.category === cat; });
+
+  var html = '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px">';
+  html += '<div style="display:flex;flex-wrap:wrap;gap:8px">';
+  ["Todos"].concat(CATEGORIES).forEach(function(c) {
+    html += '<button class="pill-toggle' + (cat===c?' active':'') + '" data-action="set-treatment-category" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+  });
+  html += '</div>';
+  html += btn({ variant: "primary", label: "Nuevo tratamiento", icon: "plus", action: "open-treatment-new" });
+  html += '</div>';
+
+  if (list.length === 0) {
+    html += emptyState("sparkles", "Sin tratamientos en esta categoría", "Agrega un nuevo servicio al catálogo.");
+  } else {
+    html += '<div class="grid-cards grid-cards-3">';
+    list.forEach(function(t) {
+      html += '<div class="card" style="display:flex;flex-direction:column">';
+      html += '<div style="display:flex;align-items:flex-start;justify-content:space-between">';
+      html += '<span class="badge badge-sage" style="margin-bottom:8px">' + esc(t.category) + '</span>';
+      html += '<div style="display:flex;gap:6px">' +
+        '<button class="icon-btn" data-action="open-treatment-edit" data-id="' + t.id + '" aria-label="Editar">' + icon("pencil",15) + '</button>' +
+        '<button class="icon-btn" style="color:var(--danger)" data-action="request-delete-treatment" data-id="' + t.id + '" aria-label="Eliminar">' + icon("trash_2",15) + '</button></div>';
+      html += '</div>';
+      html += '<p class="serif" style="font-size:17px">' + esc(t.name) + '</p>';
+      if (t.description) html += '<p style="font-size:14px;color:var(--text-secondary);margin-top:6px">' + esc(t.description) + '</p>';
+      html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">' +
+        '<span style="font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:6px">' + icon("clock",14) + t.duration + ' min</span>' +
+        '<span class="serif" style="font-size:18px;color:var(--lilac-dark)">' + money(t.price) + '</span></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+function renderTreatmentModal() {
+  if (!UI.treatmentModal) return "";
+  var m = UI.treatmentModal;
+  var isNew = m.mode === "new";
+  var catOptions = CATEGORIES.map(function(c){ return '<option value="' + esc(c) + '"' + (c===m.category?' selected':'') + '>' + esc(c) + '</option>'; }).join("");
+  var body = "";
+  body += field("Nombre del servicio", '<input class="input" id="treatment-name-input" autofocus value="' + esc(m.name) + '" placeholder="Ej. Masaje relajante" />');
+  body += field("Categoría", '<select class="select" id="treatment-category-input">' + catOptions + '</select>');
+  body += field("Descripción", '<textarea class="textarea" id="treatment-description-input" placeholder="Breve descripción del tratamiento">' + esc(m.description) + '</textarea>');
+  body += '<div class="field-grid-2">';
+  body += field("Duración (min)", '<input class="input" id="treatment-duration-input" type="number" min="0" value="' + esc(m.duration) + '" />');
+  body += field("Precio (MXN)", '<input class="input" id="treatment-price-input" type="number" min="0" step="0.01" value="' + esc(m.price) + '" />');
+  body += '</div>';
+  body += '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "primary", label: "Guardar", action: "save-treatment" }) + '</div>';
+  return modalTemplate("treatment", isNew ? "Nuevo tratamiento" : "Editar tratamiento", body);
+}
+
+function renderTreatmentDeleteModal() {
+  if (!UI.treatmentDeleteId) return "";
+  var t = findTreatment(UI.treatmentDeleteId);
+  if (!t) return "";
+  var body = '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px">¿Eliminar <strong style="color:var(--text-primary)">' + esc(t.name) + '</strong> del catálogo?</p>' +
+    '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "danger", label: "Eliminar", action: "confirm-delete-treatment", data: { id: t.id } }) + '</div>';
+  return modalTemplate("treatment-delete", "Eliminar tratamiento", body, 400);
+}
+
+/* ============ VENTAS ============ */
+function saleTotals(cart, discountType, discountValue) {
+  var subtotal = cart.reduce(function(s, it){ return s + it.price; }, 0);
+  var discountAmount = computeDiscount(subtotal, discountType, discountValue);
+  return { subtotal: subtotal, discountAmount: discountAmount, total: subtotal - discountAmount };
+}
+function updateSaleTotals(prefix) {
+  var cart, type, value;
+  if (prefix === "edit-") {
+    cart = UI.editSale.cart; type = UI.editSale.discountType; value = UI.editSale.discountValue;
+  } else {
+    cart = UI.cart; type = UI.discountType; value = UI.discountValue;
+  }
+  var t = saleTotals(cart, type, value);
+  var subtotalRow = document.getElementById(prefix + "sale-subtotal-row");
+  var discountRow = document.getElementById(prefix + "sale-discount-row");
+  var subtotalVal = document.getElementById(prefix + "sale-subtotal-value");
+  var discountVal = document.getElementById(prefix + "sale-discount-value");
+  var totalVal = document.getElementById(prefix + "sale-total-value");
+  if (subtotalVal) subtotalVal.textContent = money(t.subtotal);
+  if (discountVal) discountVal.textContent = "-" + money(t.discountAmount);
+  if (totalVal) totalVal.textContent = money(t.total);
+  if (subtotalRow) subtotalRow.style.display = t.discountAmount > 0 ? "flex" : "none";
+  if (discountRow) discountRow.style.display = t.discountAmount > 0 ? "flex" : "none";
+}
+
+function renderCartList(cart, removeAction) {
+  if (cart.length === 0) return '<p style="font-size:14px;color:var(--text-muted)">Agrega tratamientos para comenzar.</p>';
+  var html = "";
+  cart.forEach(function(it, i) {
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px">' +
+      '<span>' + esc(it.name) + '</span><div style="display:flex;align-items:center;gap:8px">' +
+      '<span style="color:var(--text-secondary)">' + money(it.price) + '</span>' +
+      '<button class="icon-btn" style="color:var(--danger)" data-action="' + removeAction + '" data-idx="' + i + '" aria-label="Quitar">' + icon("x",13) + '</button></div></div>';
+  });
+  return html;
+}
+
+function renderVentasNueva() {
+  var html = '<div class="ventas-grid">';
+  html += '<div>';
+  html += '<div class="card" style="margin-bottom:16px">';
+  html += '<p style="font-size:14px;font-weight:500;margin-bottom:12px">Cliente</p>';
+  html += '<select class="select" id="sale-client-select" data-action="sale-client-change">' + clientOptions(UI.saleClientId) + '</select>';
+  if (!UI.saleClientId) {
+    html += '<div style="margin-top:12px"><input class="input" id="sale-occasional-input" placeholder="Nombre del cliente ocasional (opcional)" /></div>';
+  }
+  html += '</div>';
+  html += '<div class="card"><p style="font-size:14px;font-weight:500;margin-bottom:12px">Tratamientos realizados</p>';
+  html += '<div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">';
+  DB.treatments.forEach(function(t) {
+    html += '<button style="text-align:left;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;background:var(--sage-bg);border:1px solid var(--sage-soft)" data-action="add-to-cart" data-id="' + t.id + '">' +
+      '<div><p style="font-size:14px;margin:0">' + esc(t.name) + '</p><p style="font-size:12px;color:var(--sage-dark);margin:2px 0 0">' + t.duration + ' min · ' + money(t.price) + '</p></div>' +
+      icon("plus",16) + '</button>';
+  });
+  html += '</div></div>';
+  html += '</div>'; // end left col
+
+  html += '<div><div class="card">';
+  html += '<p style="font-size:14px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:6px">' + icon("shopping_bag",15) + ' Ticket</p>';
+  html += '<div id="sale-cart-list">' + renderCartList(UI.cart, "remove-from-cart") + '</div>';
+  html += discountPicker(UI.discountType, UI.discountValue, "set-discount-type", "");
+  var t = saleTotals(UI.cart, UI.discountType, UI.discountValue);
+  html += '<div id="sale-subtotal-row" class="receipt-line" style="color:var(--text-secondary);display:' + (t.discountAmount>0?'flex':'none') + '"><span>Subtotal</span><span id="sale-subtotal-value">' + money(t.subtotal) + '</span></div>';
+  html += '<div id="sale-discount-row" class="receipt-line" style="color:var(--sand-dark);display:' + (t.discountAmount>0?'flex':'none') + '"><span>Descuento</span><span id="sale-discount-value">-' + money(t.discountAmount) + '</span></div>';
+  html += '<div class="receipt-line" style="border-top:1px solid var(--border);padding-top:8px;margin:4px 0 16px"><span class="serif" style="font-size:16px">Total</span><span class="serif" id="sale-total-value" style="font-size:22px;color:var(--lilac-dark)">' + money(t.total) + '</span></div>';
+  html += '<p style="font-size:14px;font-weight:500;margin-bottom:8px">Método de pago</p>';
+  html += paymentPills(UI.payment, "set-payment");
+  html += '<div style="margin-top:16px">' + btn({ variant: "primary", label: "Generar recibo", icon: "receipt", action: "confirm-sale", full: true, disabled: UI.cart.length===0 }) + '</div>';
+  html += '</div></div>';
+  html += '</div>'; // end ventas-grid
+  return html;
+}
+
+function renderVentasHistorial() {
+  var now = Date.now();
+  var cutoff = 0;
+  if (UI.historyFilter === "hoy") cutoff = startOfDay(now);
+  else if (UI.historyFilter === "semana") cutoff = startOfWeek(now);
+  else if (UI.historyFilter === "mes") cutoff = startOfMonth(now);
+  var list = (UI.historyFilter === "todo" ? DB.sales.slice() : DB.sales.filter(function(s){ return s.date >= cutoff; }));
+  list.sort(function(a,b){ return b.date - a.date; });
+  var total = list.reduce(function(s, sale){ return s + sale.total; }, 0);
+
+  var html = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px">';
+  html += '<div style="display:flex;gap:8px">';
+  [["hoy","Hoy"],["semana","Semana"],["mes","Mes"],["todo","Todo"]].forEach(function(f) {
+    html += '<button class="pill-toggle' + (UI.historyFilter===f[0]?' active':'') + '" data-action="set-history-filter" data-filter="' + f[0] + '">' + f[1] + '</button>';
+  });
+  html += '</div>';
+  html += '<p class="serif" style="font-size:17px">Total: <span style="color:var(--lilac-dark)">' + money(total) + '</span></p>';
+  html += '</div>';
+
+  if (list.length === 0) {
+    html += emptyState("receipt", "Sin ventas en este periodo", "Las ventas que registres aparecerán aquí.");
+  } else {
+    html += '<div style="display:flex;flex-direction:column;gap:10px">';
+    list.forEach(function(s) {
+      html += '<div class="card" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px">';
+      html += '<button style="text-align:left;flex:1;min-width:0" data-action="view-sale" data-id="' + s.id + '">' +
+        '<p style="font-weight:500;margin:0">' + esc(s.clientName) + '</p>' +
+        '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.items.map(function(i){return i.name;}).join(", ")) + '</p>' +
+        '<p style="font-size:12px;color:var(--text-muted);margin:2px 0 0">' + fmtDateTime(s.date) + ' · ' + esc(s.payment) + '</p></button>';
+      html += '<div style="display:flex;align-items:center;gap:12px;flex-shrink:0">' +
+        '<button data-action="view-sale" data-id="' + s.id + '"><span class="serif" style="font-size:17px;color:var(--lilac-dark)">' + money(s.total) + '</span></button>' +
+        '<button class="icon-btn" data-action="open-edit-sale" data-id="' + s.id + '" aria-label="Editar venta">' + icon("pencil",15) + '</button>' +
+        '<button class="icon-btn" style="color:var(--danger)" data-action="request-delete-sale" data-id="' + s.id + '" aria-label="Cancelar venta">' + icon("trash_2",15) + '</button></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+function renderVentas() {
+  var html = '<div style="display:flex;gap:8px;margin-bottom:24px">';
+  html += '<button class="pill-toggle-lilac pill-toggle' + (UI.ventasView==="nueva"?' active':'') + '" data-action="set-ventas-view" data-view="nueva">Nueva venta</button>';
+  html += '<button class="pill-toggle-lilac pill-toggle' + (UI.ventasView==="historial"?' active':'') + '" data-action="set-ventas-view" data-view="historial">Historial</button>';
+  html += '</div>';
+  html += UI.ventasView === "nueva" ? renderVentasNueva() : renderVentasHistorial();
+  return html;
+}
+
+function renderReceiptBody(sale) {
+  var body = '<div class="receipt-print receipt-box">';
+  body += '<div style="text-align:center;margin-bottom:16px">' +
+    '<div style="display:flex;justify-content:center;margin-bottom:8px">' + renderRipple(36) + '</div>' +
+    '<p class="serif" style="font-size:18px">Salón Jolette</p>' +
+    '<p style="font-size:12px;color:var(--text-secondary)">' + fmtDateTime(sale.date) + '</p></div>';
+  body += '<div style="font-size:14px;margin-bottom:12px"><strong>Cliente:</strong> ' + esc(sale.clientName) + '</div>';
+  body += '<div style="border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;margin:8px 0">';
+  sale.items.forEach(function(it) {
+    body += '<div class="receipt-line"><span>' + esc(it.name) + '</span><span style="color:var(--text-secondary)">' + money(it.price) + '</span></div>';
+  });
+  body += '</div>';
+  if (sale.discountAmount > 0) {
+    body += '<div class="receipt-line" style="color:var(--text-secondary)"><span>Subtotal</span><span>' + money(sale.subtotal) + '</span></div>';
+    body += '<div class="receipt-line" style="color:var(--sand-dark)"><span>Descuento' + (sale.discountType==="percent" ? (" (" + sale.discountValue + "%)") : "") + '</span><span>-' + money(sale.discountAmount) + '</span></div>';
+  }
+  body += '<div class="receipt-line"><span style="color:var(--text-secondary)">Método de pago</span><span>' + esc(sale.payment) + '</span></div>';
+  body += '<div class="receipt-line" style="margin-top:6px"><span class="serif" style="font-size:17px">Total</span><span class="serif" style="font-size:20px;color:var(--lilac-dark)">' + money(sale.total) + '</span></div>';
+  body += '<p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:16px">Gracias por tu visita</p>';
+  body += '</div>';
+  body += '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">' +
+    btn({ variant: "outline", label: "Cerrar", action: "close-modal" }) +
+    btn({ variant: "primary", label: "Imprimir", icon: "printer", action: "print-receipt" }) + '</div>';
+  return body;
+}
+function renderReceiptModal() {
+  if (!UI.receiptSaleId) return "";
+  var sale = findSale(UI.receiptSaleId);
+  if (!sale) return "";
+  return modalTemplate("receipt", "Recibo", renderReceiptBody(sale), 380);
+}
+
+function renderConfirmDeleteSaleModal() {
+  if (!UI.confirmDeleteSaleId) return "";
+  var s = findSale(UI.confirmDeleteSaleId);
+  if (!s) return "";
+  var body = '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px">¿Cancelar la venta de <strong style="color:var(--text-primary)">' + esc(s.clientName) + '</strong> por ' + money(s.total) + '? Se eliminará del historial y de los reportes.</p>' +
+    '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+    btn({ variant: "outline", label: "Volver", action: "close-modal" }) +
+    btn({ variant: "danger", label: "Cancelar venta", icon: "ban", action: "confirm-delete-sale", data: { id: s.id } }) + '</div>';
+  return modalTemplate("sale-delete", "Cancelar venta", body, 400);
+}
+
+function renderEditSaleModal() {
+  if (!UI.editSale) return "";
+  var e = UI.editSale;
+  var t = saleTotals(e.cart, e.discountType, e.discountValue);
+  var body = "";
+  body += field("Cliente", '<select class="select" id="edit-sale-client-select" data-action="edit-client-change">' + clientOptions(e.clientId) + '</select>');
+  if (!e.clientId) {
+    body += field("Nombre del cliente ocasional", '<input class="input" id="edit-occasional-input" value="' + esc(e.occasionalName) + '" />');
+  }
+  body += field("Agregar tratamiento", '<select class="select" id="edit-add-treatment-select" data-action="edit-add-treatment"><option value="">Selecciona un tratamiento para agregar</option>' + DB.treatments.map(function(t2){ return '<option value="' + t2.id + '">' + esc(t2.name) + ' · ' + money(t2.price) + '</option>'; }).join("") + '</select>');
+  body += '<div style="margin-bottom:16px">' + renderCartList(e.cart, "edit-remove-from-cart") + '</div>';
+  body += discountPicker(e.discountType, e.discountValue, "edit-set-discount-type", "edit-");
+  body += '<div id="edit-sale-subtotal-row" class="receipt-line" style="color:var(--text-secondary);display:' + (t.discountAmount>0?'flex':'none') + '"><span>Subtotal</span><span id="edit-sale-subtotal-value">' + money(t.subtotal) + '</span></div>';
+  body += '<div id="edit-sale-discount-row" class="receipt-line" style="color:var(--sand-dark);display:' + (t.discountAmount>0?'flex':'none') + '"><span>Descuento</span><span id="edit-sale-discount-value">-' + money(t.discountAmount) + '</span></div>';
+  body += '<div class="receipt-line" style="border-top:1px solid var(--border);padding-top:8px;margin:4px 0 16px"><span class="serif" style="font-size:16px">Total</span><span class="serif" id="edit-sale-total-value" style="font-size:20px;color:var(--lilac-dark)">' + money(t.total) + '</span></div>';
+  body += '<p style="font-size:14px;font-weight:500;margin-bottom:8px">Método de pago</p>';
+  body += paymentPills(e.payment, "edit-set-payment");
+  body += '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "primary", label: "Guardar cambios", action: "save-edit-sale", disabled: e.cart.length===0 }) + '</div>';
+  return modalTemplate("edit-sale", "Editar venta", body, 460);
+}
+
+/* ============ AGENDA ============ */
+function renderApptRow(a) {
+  var badge = dayBadge(a.date);
+  var dateObj = new Date(a.date + "T00:00:00");
+  return '<div class="card" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;' + (a.done ? "background:var(--surface-alt);opacity:.65" : "") + '">' +
+    '<div style="display:flex;align-items:center;gap:12px">' +
+    '<div style="width:44px;height:44px;border-radius:12px;background:var(--lilac-bg);color:var(--lilac-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:12px;font-weight:500">' + esc(a.time) + '</span></div>' +
+    '<div><p style="font-weight:500;margin:0;display:flex;align-items:center;gap:8px">' + esc(a.clientName) +
+    (badge && !a.done ? ' <span class="badge" style="background:' + (badge==="Hoy"?"var(--sand-dark)":"var(--sand-bg)") + ';color:' + (badge==="Hoy"?"#FCF4EA":"var(--sand-dark)") + '">' + badge + '</span>' : '') +
+    '</p><p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0">' + esc(a.treatmentName) + ' · ' + fmtDate(dateObj.getTime()) + '</p>' +
+    (a.notes ? '<p style="font-size:12px;color:var(--text-muted);margin:2px 0 0">' + esc(a.notes) + '</p>' : '') +
+    '</div></div>' +
+    '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0">' +
+    '<button class="icon-btn" style="color:' + (a.done ? "var(--sage-dark)" : "var(--text-muted)") + '" data-action="toggle-appointment" data-id="' + a.id + '" aria-label="Marcar como hecha">' + icon("check",17) + '</button>' +
+    '<button class="icon-btn" style="color:var(--danger)" data-action="delete-appointment" data-id="' + a.id + '" aria-label="Eliminar">' + icon("trash_2",15) + '</button>' +
+    '</div></div>';
+}
+
+function renderAgendaReminders() {
+  var today = todayStr(), tomorrow = tomorrowStr();
+  var reminders = DB.appointments.filter(function(a){ return !a.done && (a.date === today || a.date === tomorrow); })
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  if (reminders.length === 0) return "";
+  var html = '<div class="reminder-banner">';
+  html += '<p style="font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--sand-dark)">' + icon("bell_ring",15) + ' Recordatorios</p>';
+  reminders.forEach(function(a) {
+    html += '<div style="font-size:14px;display:flex;justify-content:space-between;color:var(--sand-dark);padding:2px 0"><span>' + esc(a.clientName) + ' · ' + esc(a.treatmentName) + '</span><span style="font-weight:500">' + dayBadge(a.date) + ' ' + esc(a.time) + '</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderAgendaLista() {
+  var list = DB.appointments.slice().sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  var today = todayStr();
+  if (UI.agendaFilter === "proximas") list = list.filter(function(a){ return !a.done && a.date >= today; });
+  var html = '<div style="display:flex;gap:8px;margin-bottom:20px">';
+  html += '<button class="pill-toggle' + (UI.agendaFilter==="proximas"?' active':'') + '" data-action="set-agenda-filter" data-filter="proximas">Próximas</button>';
+  html += '<button class="pill-toggle' + (UI.agendaFilter==="todas"?' active':'') + '" data-action="set-agenda-filter" data-filter="todas">Todas</button>';
+  html += '</div>';
+  if (list.length === 0) {
+    html += emptyState("calendar_days", "Sin citas por venir", "Agenda una cita para tus clientes.");
+  } else {
+    html += '<div style="display:flex;flex-direction:column;gap:10px">' + list.map(renderApptRow).join("") + '</div>';
+  }
+  return html;
+}
+
+function renderAgendaCalendario() {
+  var year = UI.calendarYear, month = UI.calendarMonthIdx;
+  var daysInMonth = new Date(year, month+1, 0).getDate();
+  var firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+  var byDay = {};
+  DB.appointments.forEach(function(a){ byDay[a.date] = (byDay[a.date]||0) + 1; });
+  var monthLabel = new Date(year, month, 1).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+
+  var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">';
+  html += '<button class="icon-btn" data-action="calendar-prev-month" aria-label="Mes anterior">' + icon("chevron_left",20) + '</button>';
+  html += '<p class="serif" style="font-size:18px;text-transform:capitalize">' + monthLabel + '</p>';
+  html += '<button class="icon-btn" data-action="calendar-next-month" aria-label="Mes siguiente">' + icon("chevron_right",20) + '</button>';
+  html += '</div>';
+
+  html += '<div class="card" style="margin-bottom:20px">';
+  html += '<div class="calendar-grid" style="margin-bottom:8px">';
+  ["L","M","M","J","V","S","D"].forEach(function(d){ html += '<div style="text-align:center;font-size:12px;color:var(--text-muted)">' + d + '</div>'; });
+  html += '</div><div class="calendar-grid">';
+  for (var i=0; i<firstWeekday; i++) html += '<div></div>';
+  for (var d=1; d<=daysInMonth; d++) {
+    var dateStr = toDateStr(year, month, d);
+    var count = byDay[dateStr] || 0;
+    var isToday = dateStr === todayStr();
+    var isSelected = dateStr === UI.selectedDay;
+    var bg = isSelected ? "var(--lilac-dark)" : (isToday ? "var(--lilac-bg)" : "var(--surface-alt)");
+    var color = isSelected ? "#FFF5FB" : "var(--text-primary)";
+    var border = (isToday && !isSelected) ? "1px solid var(--lilac)" : "1px solid transparent";
+    html += '<button class="calendar-cell" style="background:' + bg + ';color:' + color + ';border:' + border + '" data-action="select-calendar-day" data-date="' + dateStr + '"><span>' + d + '</span>';
+    if (count > 0) html += '<span class="calendar-dot" style="background:' + (isSelected ? "#FFF5FB" : "var(--sage-dark)") + '"></span>';
+    html += '</button>';
+  }
+  html += '</div></div>';
+
+  if (UI.selectedDay) {
+    var dayList = DB.appointments.filter(function(a){ return a.date === UI.selectedDay; }).sort(function(a,b){ return a.time.localeCompare(b.time); });
+    if (dayList.length === 0) {
+      html += emptyState("calendar_days", "Sin citas este día", "Agenda una cita para esta fecha.");
+    } else {
+      html += '<div style="display:flex;flex-direction:column;gap:10px">' + dayList.map(renderApptRow).join("") + '</div>';
+    }
+  } else {
+    html += '<p style="text-align:center;font-size:14px;color:var(--text-muted)">Toca un día para ver sus citas.</p>';
+  }
+  return html;
+}
+
+function renderAgenda() {
+  var html = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px">';
+  html += '<div style="display:flex;gap:8px">';
+  html += '<button class="pill-toggle-lilac pill-toggle' + (UI.agendaView==="lista"?' active':'') + '" data-action="set-agenda-view" data-view="lista">Lista</button>';
+  html += '<button class="pill-toggle-lilac pill-toggle' + (UI.agendaView==="calendario"?' active':'') + '" data-action="set-agenda-view" data-view="calendario">Calendario</button>';
+  html += '</div>';
+  html += btn({ variant: "primary", label: "Nueva cita", icon: "plus", action: "open-appointment-new" });
+  html += '</div>';
+  html += renderAgendaReminders();
+  html += UI.agendaView === "lista" ? renderAgendaLista() : renderAgendaCalendario();
+  return html;
+}
+
+function renderAppointmentModal() {
+  if (!UI.agendaModal) return "";
+  var m = UI.agendaModal;
+  var body = "";
+  body += field("Cliente", '<select class="select" id="appt-client-select">' + clientOptions(m.clientId) + '</select>');
+  body += '<div id="appt-occasional-wrap" style="' + (m.clientId ? "display:none" : "") + '">' + field("Nombre del cliente ocasional", '<input class="input" id="appt-occasional-input" value="' + esc(m.occasionalName) + '" placeholder="Nombre" />') + '</div>';
+  body += field("Tratamiento", '<select class="select" id="appt-treatment-select">' + treatmentOptions(m.treatmentId) + '</select>');
+  body += '<div class="field-grid-2">';
+  body += field("Fecha", '<input class="input" id="appt-date-input" type="date" value="' + esc(m.date) + '" />');
+  body += field("Hora", '<input class="input" id="appt-time-input" type="time" value="' + esc(m.time) + '" />');
+  body += '</div>';
+  body += field("Notas", '<textarea class="textarea" id="appt-notes-input" placeholder="Detalles adicionales">' + esc(m.notes) + '</textarea>');
+  body += '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">' +
+    btn({ variant: "outline", label: "Cancelar", action: "close-modal" }) +
+    btn({ variant: "primary", label: "Guardar cita", action: "save-appointment" }) + '</div>';
+  return modalTemplate("appointment", "Nueva cita", body);
+}
+
+/* ============ RESPALDO (EXPORTAR / IMPORTAR) ============ */
+function renderBackupModal() {
+  if (!UI.backupModal) return "";
+  var state = UI.backupModal;
+  var body = "";
+  if (state.step === "confirm" && state.pending) {
+    var p = state.pending;
+    body += '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Se reemplazarán todos los datos actuales por los del archivo:</p>';
+    body += '<div style="border-radius:12px;background:var(--surface-alt);padding:12px 16px;margin-bottom:20px;font-size:14px;display:flex;flex-direction:column;gap:4px">';
+    body += '<span>' + (Array.isArray(p.clients) ? p.clients.length : 0) + ' clientes</span>';
+    body += '<span>' + (Array.isArray(p.treatments) ? p.treatments.length : 0) + ' tratamientos</span>';
+    body += '<span>' + (Array.isArray(p.sales) ? p.sales.length : 0) + ' ventas</span>';
+    body += '<span>' + (Array.isArray(p.appointments) ? p.appointments.length : 0) + ' citas</span>';
+    body += '</div>';
+    body += '<p style="font-size:13px;color:var(--danger);margin-bottom:16px">Esta acción no se puede deshacer.</p>';
+    body += '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+      btn({ variant: "outline", label: "Cancelar", action: "cancel-import" }) +
+      btn({ variant: "danger", label: "Reemplazar datos", action: "confirm-import" }) + '</div>';
+  } else {
+    body += '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px">Guarda una copia de tus datos o restáurala en otro dispositivo.</p>';
+    body += '<div style="display:flex;flex-direction:column;gap:12px">';
+    body += btn({ variant: "sage", label: "Exportar datos (descargar archivo)", icon: "download", action: "export-data", full: true });
+    body += btn({ variant: "soft", label: "Importar datos (desde archivo)", icon: "upload", action: "trigger-import", full: true });
+    body += '</div>';
+    body += '<input type="file" id="import-file-input" accept="application/json,.json" style="display:none" />';
+    if (state.error) {
+      body += '<p style="font-size:13px;color:var(--danger);margin-top:16px">' + esc(state.error) + '</p>';
+    }
+    body += '<p style="font-size:12px;color:var(--text-muted);margin-top:20px">Tip: exporta tus datos periódicamente para tener un respaldo, o para pasarlos a otro dispositivo.</p>';
+  }
+  return modalTemplate("backup", "Respaldo de datos", body, 420);
+}
+function handleImportFile(file) {
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      var data = JSON.parse(ev.target.result);
+      if (typeof data !== "object" || data === null) throw new Error("formato inválido");
+      var hasAny = ["clients", "treatments", "sales", "appointments"].some(function(k) { return Array.isArray(data[k]); });
+      if (!hasAny) throw new Error("el archivo no contiene datos reconocibles de Salón Jolette");
+      UI.backupModal = { step: "confirm", pending: data };
+    } catch (e) {
+      UI.backupModal = { step: "menu", error: "No se pudo leer el archivo (" + e.message + ")." };
+    }
+    render();
+  };
+  reader.onerror = function() {
+    UI.backupModal = { step: "menu", error: "No se pudo leer el archivo." };
+    render();
+  };
+  reader.readAsText(file);
+}
+
+/* ============ REPORTES ============ */
+function renderReportes() {
+  var now = Date.now();
+  var cutoff = 0;
+  if (UI.reportRange === "hoy") cutoff = startOfDay(now);
+  else if (UI.reportRange === "semana") cutoff = startOfWeek(now);
+  else if (UI.reportRange === "mes") cutoff = startOfMonth(now);
+  var filtered = UI.reportRange === "todo" ? DB.sales.slice() : DB.sales.filter(function(s){ return s.date >= cutoff; });
+
+  var totalIncome = filtered.reduce(function(s, sale){ return s + sale.total; }, 0);
+  var avgTicket = filtered.length ? totalIncome / filtered.length : 0;
+
+  var treatmentMap = {};
+  filtered.forEach(function(s) {
+    s.items.forEach(function(it) {
+      treatmentMap[it.name] = treatmentMap[it.name] || { count: 0, revenue: 0 };
+      treatmentMap[it.name].count += 1;
+      treatmentMap[it.name].revenue += it.price;
+    });
+  });
+  var treatmentEntries = Object.keys(treatmentMap).map(function(k){ return [k, treatmentMap[k]]; })
+    .sort(function(a,b){ return b[1].revenue - a[1].revenue; }).slice(0,6);
+
+  var clientMap = {};
+  filtered.forEach(function(s) {
+    clientMap[s.clientName] = clientMap[s.clientName] || { count: 0, spend: 0 };
+    clientMap[s.clientName].count += 1;
+    clientMap[s.clientName].spend += s.total;
+  });
+  var clientEntries = Object.keys(clientMap).map(function(k){ return [k, clientMap[k]]; })
+    .sort(function(a,b){ return b[1].spend - a[1].spend; }).slice(0,6);
+
+  var maxTreatmentRevenue = Math.max(1, Math.max.apply(null, treatmentEntries.map(function(e){ return e[1].revenue; }).concat([1])));
+  var maxClientSpend = Math.max(1, Math.max.apply(null, clientEntries.map(function(e){ return e[1].spend; }).concat([1])));
+
+  var html = '<div style="display:flex;gap:8px;margin-bottom:24px">';
+  [["hoy","Hoy"],["semana","Semana"],["mes","Mes"],["todo","Todo"]].forEach(function(r) {
+    html += '<button class="pill-toggle' + (UI.reportRange===r[0]?' active':'') + '" data-action="set-report-range" data-range="' + r[0] + '">' + r[1] + '</button>';
+  });
+  html += '</div>';
+
+  html += '<div class="grid-cards grid-cards-3" style="margin-bottom:32px">';
+  html += '<div class="stat-card"><p class="label">' + icon("trending_up",15) + ' Ingresos totales</p><p class="value serif">' + money(totalIncome) + '</p></div>';
+  html += '<div class="stat-card"><p class="label">' + icon("receipt",15) + ' Número de ventas</p><p class="value serif">' + filtered.length + '</p></div>';
+  html += '<div class="stat-card"><p class="label">' + icon("bar_chart_3",15) + ' Ticket promedio</p><p class="value serif">' + money(avgTicket) + '</p></div>';
+  html += '</div>';
+
+  html += '<div style="display:grid;grid-template-columns:1fr;gap:24px" class="reports-grid">';
+  html += '<div class="card"><p style="font-size:14px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:6px">' + icon("sparkles",15) + ' Tratamientos más solicitados</p>';
+  if (treatmentEntries.length === 0) {
+    html += '<p style="font-size:14px;color:var(--text-muted)">Sin datos en este periodo.</p>';
+  } else {
+    treatmentEntries.forEach(function(e) {
+      var name = e[0], v = e[1];
+      html += '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px">' +
+        '<span>' + esc(name) + ' <span style="color:var(--text-muted)">×' + v.count + '</span></span><span style="color:var(--text-secondary)">' + money(v.revenue) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + (v.revenue/maxTreatmentRevenue*100) + '%"></div></div></div>';
+    });
+  }
+  html += '</div>';
+
+  html += '<div class="card"><p style="font-size:14px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:6px">' + icon("star",15) + ' Clientes frecuentes</p>';
+  if (clientEntries.length === 0) {
+    html += '<p style="font-size:14px;color:var(--text-muted)">Sin datos en este periodo.</p>';
+  } else {
+    clientEntries.forEach(function(e) {
+      var name = e[0], v = e[1];
+      html += '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px">' +
+        '<span>' + esc(name) + ' <span style="color:var(--text-muted)">×' + v.count + '</span></span><span style="color:var(--text-secondary)">' + money(v.spend) + '</span></div>' +
+        '<div class="bar-track-lilac"><div class="bar-fill-lilac" style="width:' + (v.spend/maxClientSpend*100) + '%"></div></div></div>';
+    });
+  }
+  html += '</div>';
+  html += '</div>';
+  return html;
+}
+
+/* ============ MASTER RENDER ============ */
+function currentSectionHtml() {
+  if (UI.tab === "clientes") return renderClientes();
+  if (UI.tab === "tratamientos") return renderTratamientos();
+  if (UI.tab === "ventas") return renderVentas();
+  if (UI.tab === "agenda") return renderAgenda();
+  if (UI.tab === "reportes") return renderReportes();
+  return "";
+}
+function currentModalsHtml() {
+  return renderClientModal() + renderClientDeleteModal() + renderClientHistoryModal() +
+    renderTreatmentModal() + renderTreatmentDeleteModal() +
+    renderReceiptModal() + renderConfirmDeleteSaleModal() + renderEditSaleModal() +
+    renderAppointmentModal() + renderBackupModal();
+}
+function render() {
+  var app = document.getElementById("app");
+  app.innerHTML = renderHeader() + '<main class="app-main"><div class="app-header-inner">' + currentSectionHtml() + '</div></main>' + currentModalsHtml();
+}
+function rerenderClientsList() {
+  // targeted update so the search input keeps focus while typing
+  var container = document.querySelector(".grid-cards, .empty-state");
+  // fallback: just re-render whole clientes section but restore focus on search box
+  var wasFocused = document.activeElement && document.activeElement.matches('[data-live="client-search"]');
+  var cursorPos = wasFocused ? document.activeElement.selectionStart : null;
+  var mainWrap = document.querySelector("main .app-header-inner");
+  if (mainWrap) mainWrap.innerHTML = renderClientes();
+  if (wasFocused) {
+    var input = document.querySelector('[data-live="client-search"]');
+    if (input) { input.focus(); if (cursorPos !== null) input.setSelectionRange(cursorPos, cursorPos); }
+  }
+}
+
+/* ============ ACTIONS ============ */
+function closeAllModals() {
+  UI.clientModal = null; UI.clientDeleteId = null; UI.clientHistoryId = null;
+  UI.treatmentModal = null; UI.treatmentDeleteId = null;
+  UI.receiptSaleId = null; UI.viewSaleId = null; UI.confirmDeleteSaleId = null; UI.editSale = null;
+  UI.agendaModal = null;
+  UI.backupModal = null;
+}
+
+var ACTIONS = {
+  "set-tab": function(el) { UI.tab = el.dataset.tab; render(); },
+
+  /* Clientes */
+  "open-client-new": function() { UI.clientModal = { mode: "new", name: "", phone: "", email: "", notes: "" }; render(); },
+  "open-client-edit": function(el) {
+    var c = findClient(el.dataset.id); if (!c) return;
+    UI.clientModal = { mode: "edit", id: c.id, name: c.name, phone: c.phone||"", email: c.email||"", notes: c.notes||"" };
+    render();
+  },
+  "save-client": function() {
+    var name = document.getElementById("client-name-input").value.trim();
+    if (!name) return;
+    var phone = document.getElementById("client-phone-input").value.trim();
+    var email = document.getElementById("client-email-input").value.trim();
+    var notes = document.getElementById("client-notes-input").value.trim();
+    if (UI.clientModal.mode === "new") {
+      DB.clients.push({ id: uid(), name: name, phone: phone, email: email, notes: notes, createdAt: Date.now() });
+    } else {
+      var c = findClient(UI.clientModal.id);
+      if (c) { c.name = name; c.phone = phone; c.email = email; c.notes = notes; }
+    }
+    dbSave(DB_KEYS.clients, DB.clients);
+    UI.clientModal = null;
+    render();
+  },
+  "request-delete-client": function(el) { UI.clientDeleteId = el.dataset.id; render(); },
+  "confirm-delete-client": function(el) {
+    var id = el.dataset.id;
+    DB.clients = DB.clients.filter(function(c){ return c.id !== id; });
+    dbSave(DB_KEYS.clients, DB.clients);
+    UI.clientDeleteId = null;
+    render();
+  },
+  "open-client-history": function(el) { UI.clientHistoryId = el.dataset.id; render(); },
+
+  /* Tratamientos */
+  "set-treatment-category": function(el) { UI.treatmentCategory = el.dataset.cat; render(); },
+  "open-treatment-new": function() { UI.treatmentModal = { mode: "new", name: "", category: CATEGORIES[0], description: "", duration: 45, price: 0 }; render(); },
+  "open-treatment-edit": function(el) {
+    var t = findTreatment(el.dataset.id); if (!t) return;
+    UI.treatmentModal = { mode: "edit", id: t.id, name: t.name, category: t.category, description: t.description||"", duration: t.duration, price: t.price };
+    render();
+  },
+  "save-treatment": function() {
+    var name = document.getElementById("treatment-name-input").value.trim();
+    if (!name) return;
+    var category = document.getElementById("treatment-category-input").value;
+    var description = document.getElementById("treatment-description-input").value.trim();
+    var duration = Number(document.getElementById("treatment-duration-input").value) || 0;
+    var price = Number(document.getElementById("treatment-price-input").value) || 0;
+    if (UI.treatmentModal.mode === "new") {
+      DB.treatments.push({ id: uid(), name: name, category: category, description: description, duration: duration, price: price });
+    } else {
+      var t = findTreatment(UI.treatmentModal.id);
+      if (t) { t.name = name; t.category = category; t.description = description; t.duration = duration; t.price = price; }
+    }
+    dbSave(DB_KEYS.treatments, DB.treatments);
+    UI.treatmentModal = null;
+    render();
+  },
+  "request-delete-treatment": function(el) { UI.treatmentDeleteId = el.dataset.id; render(); },
+  "confirm-delete-treatment": function(el) {
+    var id = el.dataset.id;
+    DB.treatments = DB.treatments.filter(function(t){ return t.id !== id; });
+    dbSave(DB_KEYS.treatments, DB.treatments);
+    UI.treatmentDeleteId = null;
+    render();
+  },
+
+  /* Ventas */
+  "set-ventas-view": function(el) { UI.ventasView = el.dataset.view; render(); },
+  "add-to-cart": function(el) {
+    var t = findTreatment(el.dataset.id); if (!t) return;
+    UI.cart.push({ treatmentId: t.id, name: t.name, price: t.price });
+    render();
+  },
+  "remove-from-cart": function(el) { UI.cart.splice(Number(el.dataset.idx), 1); render(); },
+  "set-discount-type": function(el) { UI.discountType = el.dataset.type; render(); },
+  "set-payment": function(el) { UI.payment = el.dataset.id; render(); },
+  "confirm-sale": function() {
+    if (UI.cart.length === 0) return;
+    var client = findClient(UI.saleClientId);
+    var occasionalInput = document.getElementById("sale-occasional-input");
+    var clientName = client ? client.name : ((occasionalInput && occasionalInput.value.trim()) || "Cliente ocasional");
+    var t = saleTotals(UI.cart, UI.discountType, UI.discountValue);
+    var sale = {
+      id: uid(), clientId: client ? client.id : null, clientName: clientName,
+      items: UI.cart, subtotal: t.subtotal, discountType: UI.discountType,
+      discountValue: Number(UI.discountValue) || 0, discountAmount: t.discountAmount,
+      total: t.total, payment: UI.payment, date: Date.now(),
+    };
+    DB.sales.push(sale);
+    dbSave(DB_KEYS.sales, DB.sales);
+    UI.receiptSaleId = sale.id;
+    UI.cart = []; UI.saleClientId = ""; UI.discountType = "none"; UI.discountValue = ""; UI.payment = "Efectivo";
+    render();
+  },
+  "set-history-filter": function(el) { UI.historyFilter = el.dataset.filter; render(); },
+  "view-sale": function(el) { UI.receiptSaleId = el.dataset.id; render(); },
+  "open-edit-sale": function(el) {
+    var s = findSale(el.dataset.id); if (!s) return;
+    UI.editSale = {
+      id: s.id, clientId: s.clientId || "", occasionalName: s.clientId ? "" : s.clientName,
+      cart: s.items.map(function(it){ return { treatmentId: it.treatmentId, name: it.name, price: it.price }; }),
+      payment: s.payment, discountType: s.discountType || "none", discountValue: s.discountValue || "",
+    };
+    render();
+  },
+  "edit-client-change": function(el) { UI.editSale.clientId = el.value; render(); },
+  "edit-add-treatment": function(el) {
+    var t = findTreatment(el.value); if (!t) { return; }
+    UI.editSale.cart.push({ treatmentId: t.id, name: t.name, price: t.price });
+    render();
+  },
+  "edit-remove-from-cart": function(el) { UI.editSale.cart.splice(Number(el.dataset.idx), 1); render(); },
+  "edit-set-discount-type": function(el) { UI.editSale.discountType = el.dataset.type; render(); },
+  "edit-set-payment": function(el) { UI.editSale.payment = el.dataset.id; render(); },
+  "save-edit-sale": function() {
+    var e = UI.editSale;
+    var client = findClient(e.clientId);
+    var occasionalInput = document.getElementById("edit-occasional-input");
+    var clientName = client ? client.name : ((occasionalInput && occasionalInput.value.trim()) || "Cliente ocasional");
+    var t = saleTotals(e.cart, e.discountType, e.discountValue);
+    var s = findSale(e.id);
+    if (s) {
+      s.clientId = client ? client.id : null; s.clientName = clientName; s.items = e.cart;
+      s.subtotal = t.subtotal; s.discountType = e.discountType; s.discountValue = Number(e.discountValue) || 0;
+      s.discountAmount = t.discountAmount; s.total = t.total; s.payment = e.payment;
+      dbSave(DB_KEYS.sales, DB.sales);
+    }
+    UI.editSale = null;
+    render();
+  },
+  "request-delete-sale": function(el) { UI.confirmDeleteSaleId = el.dataset.id; render(); },
+  "confirm-delete-sale": function(el) {
+    var id = el.dataset.id;
+    DB.sales = DB.sales.filter(function(s){ return s.id !== id; });
+    dbSave(DB_KEYS.sales, DB.sales);
+    UI.confirmDeleteSaleId = null;
+    render();
+  },
+  "print-receipt": function() { window.print(); },
+  "sale-client-change": function(el) { UI.saleClientId = el.value; render(); },
+
+  /* Agenda */
+  "set-agenda-view": function(el) { UI.agendaView = el.dataset.view; render(); },
+  "set-agenda-filter": function(el) { UI.agendaFilter = el.dataset.filter; render(); },
+  "open-appointment-new": function() {
+    UI.agendaModal = { clientId: "", occasionalName: "", treatmentId: (DB.treatments[0] && DB.treatments[0].id) || "", date: todayStr(), time: "10:00", notes: "" };
+    render();
+  },
+  "save-appointment": function() {
+    var clientId = document.getElementById("appt-client-select").value;
+    var client = findClient(clientId);
+    var occasionalInput = document.getElementById("appt-occasional-input");
+    var treatmentId = document.getElementById("appt-treatment-select").value;
+    var treatment = findTreatment(treatmentId);
+    var date = document.getElementById("appt-date-input").value;
+    var time = document.getElementById("appt-time-input").value;
+    var notes = document.getElementById("appt-notes-input").value.trim();
+    if (!date || !time) return;
+    DB.appointments.push({
+      id: uid(), clientId: client ? client.id : null,
+      clientName: client ? client.name : ((occasionalInput && occasionalInput.value.trim()) || "Cliente ocasional"),
+      treatmentId: treatment ? treatment.id : null, treatmentName: treatment ? treatment.name : "",
+      date: date, time: time, notes: notes, done: false,
+    });
+    dbSave(DB_KEYS.appointments, DB.appointments);
+    UI.agendaModal = null;
+    render();
+  },
+  "appt-client-change": function(el) {
+    var wrap = document.getElementById("appt-occasional-wrap");
+    if (wrap) wrap.style.display = el.value ? "none" : "";
+  },
+  "toggle-appointment": function(el) {
+    var a = DB.appointments.find(function(x){ return x.id === el.dataset.id; });
+    if (a) { a.done = !a.done; dbSave(DB_KEYS.appointments, DB.appointments); render(); }
+  },
+  "delete-appointment": function(el) {
+    DB.appointments = DB.appointments.filter(function(a){ return a.id !== el.dataset.id; });
+    dbSave(DB_KEYS.appointments, DB.appointments);
+    render();
+  },
+  "calendar-prev-month": function() {
+    UI.calendarMonthIdx--; if (UI.calendarMonthIdx < 0) { UI.calendarMonthIdx = 11; UI.calendarYear--; }
+    render();
+  },
+  "calendar-next-month": function() {
+    UI.calendarMonthIdx++; if (UI.calendarMonthIdx > 11) { UI.calendarMonthIdx = 0; UI.calendarYear++; }
+    render();
+  },
+  "select-calendar-day": function(el) { UI.selectedDay = el.dataset.date; render(); },
+
+  /* Reportes */
+  "set-report-range": function(el) { UI.reportRange = el.dataset.range; render(); },
+
+  /* Respaldo */
+  "open-backup-modal": function() { UI.backupModal = { step: "menu" }; render(); },
+  "export-data": function() {
+    var payload = {
+      app: "Salón Jolette", exportedAt: new Date().toISOString(),
+      clients: DB.clients, treatments: DB.treatments, sales: DB.sales, appointments: DB.appointments,
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = "salon-jolette-respaldo-" + stamp + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  },
+  "trigger-import": function() {
+    var input = document.getElementById("import-file-input");
+    if (input) input.click();
+  },
+  "confirm-import": function() {
+    var p = UI.backupModal && UI.backupModal.pending;
+    if (!p) return;
+    DB.clients = Array.isArray(p.clients) ? p.clients : [];
+    DB.treatments = (Array.isArray(p.treatments) && p.treatments.length) ? p.treatments : DEFAULT_TREATMENTS.slice();
+    DB.sales = Array.isArray(p.sales) ? p.sales : [];
+    DB.appointments = Array.isArray(p.appointments) ? p.appointments : [];
+    dbSave(DB_KEYS.clients, DB.clients);
+    dbSave(DB_KEYS.treatments, DB.treatments);
+    dbSave(DB_KEYS.sales, DB.sales);
+    dbSave(DB_KEYS.appointments, DB.appointments);
+    UI.backupModal = null;
+    render();
+  },
+  "cancel-import": function() { UI.backupModal = { step: "menu" }; render(); },
+
+  /* Instalar como app (PWA) */
+  "install-app": function() {
+    if (!installPromptEvent) return;
+    installPromptEvent.prompt();
+    installPromptEvent.userChoice.then(function() {
+      installPromptEvent = null;
+      render();
+    });
+  },
+
+  /* Modal */
+  "close-modal": function() { closeAllModals(); render(); },
+  "overlay-close": function(el, e) { if (e.target === el) { closeAllModals(); render(); } },
+};
+
+function handleEvent(e) {
+  var el = e.target.closest("[data-action]");
+  if (!el) return;
+  var action = el.dataset.action;
+  if (!ACTIONS[action]) return;
+  if (action === "overlay-close" && e.target !== el) return;
+  ACTIONS[action](el, e);
+}
+
+function handleLiveInput(e) {
+  var el = e.target;
+  if (el.dataset && el.dataset.live === "client-search") {
+    UI.clientQuery = el.value;
+    rerenderClientsList();
+  } else if (el.dataset && el.dataset.live === "discount") {
+    var prefix = el.dataset.prefix || "";
+    if (prefix === "edit-") { UI.editSale.discountValue = el.value; }
+    else { UI.discountValue = el.value; }
+    updateSaleTotals(prefix);
+  }
+}
+
+document.addEventListener("click", handleEvent);
+document.addEventListener("change", function(e) {
+  handleEvent(e);
+  if (e.target.id === "appt-client-select") ACTIONS["appt-client-change"](e.target);
+  if (e.target.id === "import-file-input") { handleImportFile(e.target.files[0]); }
+});
+document.addEventListener("input", handleLiveInput);
+
+/* ============ INIT ============ */
+render();
+
+/* ============ PWA: INSTALL PROMPT + SERVICE WORKER ============ */
+var installPromptEvent = null;
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  installPromptEvent = e;
+  render();
+});
+window.addEventListener("appinstalled", function() {
+  installPromptEvent = null;
+  render();
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("sw.js").catch(function(err) {
+      console.log("No se pudo registrar el service worker:", err);
+    });
+  });
+}
+
+</script>
+</body>
+</html>
